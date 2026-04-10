@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torralba Convenience Store</title>
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth;}
+    body {font-family: Arial, sans-serif; background-color: #f8f8f8; color: #333; line-height: 1.6;}
+    header {background: #0d6efd; color: white; padding: 15px 30px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.2);}
+    .navbar {max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;}
+    .logo {font-size: 1.6rem; font-weight: bold;}
+    nav ul {list-style: none; display: flex; gap: 20px; flex-wrap: wrap;}
+    nav ul li a {text-decoration: none; color: white; font-weight: bold; transition: 0.3s;}
+    nav ul li a:hover {color: #ffe082;}
+    .hero {background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url("https://images.unsplash.com/photo-1542838132-92c53300491e?w=1400") center/cover no-repeat; min-height: 85vh; color: white; display: flex; justify-content: center; align-items: center; text-align: center; padding: 20px;}
+    .hero-content {max-width: 700px; background: rgba(0,0,0,0.45); padding: 30px; border-radius: 10px;}
+    .hero h1 {font-size: 3rem; margin-bottom: 15px;}
+    .hero p {font-size: 1.2rem; margin-bottom: 20px;}
+    .hero-buttons a {display: inline-block; margin: 8px; padding: 12px 25px; background: #ffc107; color: #333; text-decoration: none; border-radius: 5px; font-weight: bold; transition: 0.3s;}
+    .hero-buttons a:hover {background: #ffca2c; transform: translateY(-2px);}
+    section {padding: 70px 20px;}
+    .container {max-width: 1200px; margin: auto;}
+    .section-title {text-align: center; font-size: 2rem; margin-bottom: 15px; color: #0d6efd;}
+    .section-subtitle {text-align: center; margin-bottom: 40px; color: #666;}
+    .filter-buttons {text-align: center; margin-bottom: 30px;}
+    .filter-buttons button {padding: 10px 18px; margin: 5px; border: none; background: #0d6efd; color: white; border-radius: 5px; cursor: pointer; transition: 0.3s; font-weight: bold;}
+    .filter-buttons button:hover, .filter-buttons button.active {background: #084298;}
+    .products-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px;}
+    .product-card {background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.1); transition: 0.3s;}
+    .product-card:hover {transform: translateY(-6px); box-shadow: 0 5px 15px rgba(0,0,0,0.15);}
+    .product-card img {width: 100%; height: 180px; object-fit: cover; background: #eee; display: block;}
+    .product-info {padding: 15px;}
+    .product-info h3 {margin-bottom: 10px; font-size: 1.1rem;}
+    .product-info p {font-size: 0.95rem; color: #666; margin-bottom: 10px;}
+    .price {font-weight: bold; color: #0d6efd; margin-bottom: 10px;}
+    .product-info button {padding: 10px 15px; border: none; background: #ffc107; color: #333; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s;}
+    .product-info button:hover {background: #ffca2c;}
+    .promo-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;}
+    .promo-card {background: #fff3cd; padding: 25px; border-left: 6px solid #ffc107; border-radius: 10px; transition: 0.3s;}
+    .promo-card:hover {transform: scale(1.03);}
+    .promo-card h3 {margin-bottom: 10px; color: #856404;}
+    .about-content {display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center;}
+    .about-content img {width: 100%; border-radius: 10px; object-fit: cover; max-height: 350px;}
+    .about-text p {margin-bottom: 15px; color: #555;}
+    .info-box {background: white; padding: 20px; border-radius: 10px; margin-top: 15px; box-shadow: 0 3px 10px rgba(0,0,0,0.08);}
+    .contact-grid {display: grid; grid-template-columns: 1fr 1fr; gap: 30px;}
+    form {background: white; padding: 25px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.08);}
+    form input, form textarea {width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; font-size: 1rem;}
+    form button {background: #0d6efd; color: white; padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; transition: 0.3s; font-weight: bold;}
+    form button:hover {background: #084298;}
+    .contact-info {background: white; padding: 25px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.08);}
+    .contact-info p {margin-bottom: 12px; color: #555;}
+    footer {background: #0d6efd; color: white; text-align: center; padding: 20px; margin-top: 20px;}
+    
+    /* Modal */
+    .modal {display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); padding: 20px;}
+    .modal-content {background: white; margin: 8% auto; padding: 25px; border-radius: 10px; max-width: 500px; position: relative; animation: fadeIn 0.3s ease;}
+    .close {position: absolute; top: 10px; right: 15px; font-size: 28px; font-weight: bold; color: #555; cursor: pointer;}
+    .close:hover {color: #000;}
+    @keyframes fadeIn {from {opacity:0; transform:translateY(-10px);} to {opacity:1; transform:translateY(0);}}
+    @media (max-width: 768px) {.hero h1 {font-size: 2rem;} .about-content, .contact-grid {grid-template-columns: 1fr;} .navbar {flex-direction: column;} nav ul {justify-content: center;} .modal-content {margin: 20% auto;}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="logo">Torralba Convenience Store</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#promotions">Promotions</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Welcome to Torralba Convenience Store</h1>
+    <p>Your friendly neighborhood convenience store for snacks, beverages, and daily essentials.</p>
+    <div class="hero-buttons">
+      <a href="#products">View Products</a>
+      <a href="#promotions">See Promotions</a>
+      <a href="#about">About Us</a>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="container">
+    <h2 class="section-title">Our Products</h2>
+    <p class="section-subtitle">Browse our selection of snacks, drinks, and daily essentials.</p>
+
+    <div class="filter-buttons">
+      <button class="active" onclick="filterProducts('all', this)">All</button>
+      <button onclick="filterProducts('snacks', this)">Snacks</button>
+      <button onclick="filterProducts('beverages', this)">Beverages</button>
+      <button onclick="filterProducts('essentials', this)">Essentials</button>
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card snacks">
+        <img src="images/potato-chips.jpg" alt="Potato Chips" onerror="this.src='https://via.placeholder.com/400x250?text=Potato+Chips'">
+        <div class="product-info">
+          <h3>Potato Chips</h3>
+          <p>Crispy and flavorful snack perfect for any time of the day.</p>
+          <div class="price">₱25.00</div>
+          <button type="button" onclick="showProduct('Potato Chips')">View Details</button>
+        </div>
+      </div>
+
+      <div class="product-card beverages">
+        <img src="images/coke.jpg" alt="Coca-Cola Soft Drinks" onerror="this.src='https://via.placeholder.com/400x250?text=Coca-Cola'">
+        <div class="product-info">
+          <h3>Soft Drinks</h3>
+          <p>Refreshing cold beverages available in different flavors.</p>
+          <div class="price">₱20.00</div>
+          <button type="button" onclick="showProduct('Soft Drinks')">View Details</button>
+        </div>
+      </div>
+
+      <div class="product-card essentials">
+        <img src="images/toiletries.jpg" alt="Toiletries" onerror="this.src='https://via.placeholder.com/400x250?text=Toiletries'">
+        <div class="product-info">
+          <h3>Toiletries</h3>
+          <p>Daily essentials such as soap, shampoo, and toothpaste.</p>
+          <div class="price">₱45.00</div>
+          <button type="button" onclick="showProduct('Toiletries')">View Details</button>
+        </div>
+      </div>
+
+      <div class="product-card snacks">
+        <img src="images/fita.jpg" alt="FITA Biscuits" onerror="this.src='https://via.placeholder.com/400x250?text=FITA+Biscuits'">
+        <div class="product-info">
+          <h3>Biscuits</h3>
+          <p>Sweet and tasty biscuits ideal for snacks and merienda.</p>
+          <div class="price">₱18.00</div>
+          <button type="button" onclick="showProduct('Biscuits')">View Details</button>
+        </div>
+      </div>
+
+      <div class="product-card beverages">
+        <img src="images/natures-spring.jpg" alt="Nature's Spring Bottled Water" onerror="this.src='https://via.placeholder.com/400x250?text=Nature%27s+Spring'">
+        <div class="product-info">
+          <h3>Bottled Water</h3>
+          <p>Clean and safe drinking water for everyday hydration.</p>
+          <div class="price">₱15.00</div>
+          <button type="button" onclick="showProduct('Bottled Water')">View Details</button>
+        </div>
+      </div>
+
+      <div class="product-card essentials">
+        <img src="images/tide-powder.jpg" alt="Tide Powder Laundry Detergent" onerror="this.src='https://via.placeholder.com/400x250?text=Tide+Powder'">
+        <div class="product-info">
+          <h3>Laundry Detergent</h3>
+          <p>Reliable detergent for clean and fresh-smelling clothes.</p>
+          <div class="price">₱35.00</div>
+          <button type="button" onclick="showProduct('Laundry Detergent')">View Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Promotions, About, Contact sections unchanged for brevity -->
+
+<!-- Modal -->
+<div id="productModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDescription"></p>
+    <div id="modalPrice"></div>
+  </div>
+</div>
+
+<script>
+  const productDetails = {
+    "Potato Chips": {description: "Crispy and flavorful snack perfect for any time of the day.", price: "₱25.00"},
+    "Soft Drinks": {description: "Refreshing cold beverages available in different flavors.", price: "₱20.00"},
+    "Toiletries": {description: "Daily essentials such as soap, shampoo, and toothpaste.", price: "₱45.00"},
+    "Biscuits": {description: "Sweet and tasty biscuits ideal for snacks and merienda.", price: "₱18.00"},
+    "Bottled Water": {description: "Clean and safe drinking water for everyday hydration.", price: "₱15.00"},
+    "Laundry Detergent": {description: "Reliable detergent for clean and fresh-smelling clothes.", price: "₱35.00"}
+  };
+
+  function showProduct(productName) {
+    const modal = document.getElementById("productModal");
+    document.getElementById("modalTitle").textContent = productName;
+    document.getElementById("modalDescription").textContent = productDetails[productName].description;
+    document.getElementById("modalPrice").textContent = productDetails[productName].price;
+    modal.style.display = "block";
+  }
+
+  function closeModal() {
+    document.getElementById("productModal").style.display = "none";
+  }
+
+  window.onclick = function(event) {
+    const modal = document.getElementById("productModal");
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  }
+
+  // Simple filter (optional)
+  function filterProducts(category, btn) {
+    document.querySelectorAll('.filter-buttons button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      if(category === 'all') card.style.display = 'block';
+      else card.style.display = card.classList.contains(category) ? 'block' : 'none';
+    });
+  }
+  </script>
+
+
+  <section id="promotions" style="background:#f1f5ff;">
+    <div class="container">
+      <h2 class="section-title">Promotions & Discounts</h2>
+      <p class="section-subtitle">Check out our current deals and special offers.</p>
+
+      <div class="promo-grid">
+        <div class="promo-card">
+          <h3>Buy 2 Get 1 Free</h3>
+          <p>Available on selected snacks this week only.</p>
+        </div>
+        <div class="promo-card">
+          <h3>Bundle Offer</h3>
+          <p>Get a soft drink + chips combo for only ₱40.00.</p>
+        </div>
+        <div class="promo-card">
+          <h3>Essentials Discount</h3>
+          <p>Enjoy 10% off on selected toiletries and household items.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Us</h2>
+      <p class="section-subtitle">Learn more about Torralba Convenience Store.</p>
+
+      <div class="about-content">
+        <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=1000" alt="Store image">
+
+        <div class="about-text">
+          <p>
+            Torralba Convenience Store is dedicated to serving the local community
+            by providing affordable and accessible daily essentials. We aim to give
+            customers a convenient shopping experience with friendly service and
+            quality products.
+          </p>
+          <p>
+            From snacks and cold drinks to household necessities, our store is here
+            to help meet your everyday needs. We value convenience, reliability, and
+            customer satisfaction.
+          </p>
+
+          <div class="info-box">
+            <p><strong>Store Hours:</strong> Monday - Sunday, 6:00 AM - 11:00 PM</p>
+            <p><strong>Location:</strong> Lumbia, Cagayan de Oro City, Misamis Oriental</p>
+            <p><strong>Contact:</strong> 0912-345-6789</p>
+            <p><strong>Email:</strong> torralbastore@email.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background:#f1f5ff;">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-sub
